@@ -1,146 +1,66 @@
-# Blog API avec Django et Django REST Framework
+# Blog API — Django REST Framework
 
-## Description
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/Django_REST_Framework-A30000)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-Ce projet est une API REST pour un blog, développée avec Django et Django REST Framework. Il fournit des fonctionnalités de base pour la gestion des articles de blog, des commentaires et des utilisateurs.
+A REST API for a blog, built with Django and Django REST Framework using generic class-based views.
+It manages posts and comments and serves as a compact reference for idiomatic DRF code.
 
-## Fonctionnalités
+## Features
 
-- Création, lecture, mise à jour et suppression d'articles de blog
-- Gestion des commentaires sur les articles
-- Authentification et gestion des utilisateurs
-- Paginisation et filtrage des articles
+- CRUD on **posts** and **comments**
+- Comments for a given post
+- Most recent posts endpoint
+- Browsable API with session login (`/api-auth/`)
 
-## Prérequis
+## Endpoints
 
-- Python 3.x
-- Django 3.x ou supérieur
-- Django REST Framework
+| Method | Route | Description |
+| --- | --- | --- |
+| `GET` | `/api/` | API home |
+| `GET` `POST` | `/api/posts/` | List / create posts |
+| `GET` `PUT` `PATCH` `DELETE` | `/api/post/{id}/` | Retrieve / update / delete a post |
+| `GET` `POST` | `/api/comments/` | List / create comments |
+| `GET` `PUT` `PATCH` `DELETE` | `/api/comment/{id}/` | Retrieve / update / delete a comment |
+| `GET` | `/api/post/{id}/comments/` | Comments of a post |
+| `GET` | `/api/recent/` | Most recent posts |
+| — | `/api-auth/login/` | Browsable-API login |
+| — | `/admin/` | Django admin |
 
-## Installation
-
-1. Clonez le repository
-
-```bash
-git clone https://github.com/votreutilisateur/votreprojet.git
-cd votreprojet
-```
-
-2. Créez un environnement virtuel et activez-le
-
-```bash
-python -m venv env
-source env/bin/activate  # Sur Windows, utilisez `env\Scripts\activate`
-```
-
-3. Installez les dépendances
+## Getting started
 
 ```bash
+git clone https://github.com/DestinBir/Django_Rest_Framework.git
+cd Django_Rest_Framework
+python -m venv env && source env/bin/activate     # Windows: env\Scripts\activate
 pip install -r requirements.txt
-```
-
-4. Appliquez les migrations de la base de données
-
-```bash
 python manage.py migrate
-```
-
-5. Créez un superutilisateur pour accéder à l'admin Django
-
-```bash
 python manage.py createsuperuser
-```
-
-6. Lancez le serveur de développement
-
-```bash
 python manage.py runserver
 ```
 
-## Endpoints de l'API
+Then open http://127.0.0.1:8000/api/posts/ in your browser.
 
-- **/api/auth/login/**: Authentification utilisateur et obtention du token JWT
-- **/api/auth/register/**: Inscription d'un nouvel utilisateur
-- **/api/posts/**: Liste et création des articles de blog
-- **/api/posts/{id}/**: Détails, mise à jour et suppression d'un article spécifique
-- **/api/posts/{id}/comments/**: Liste et création des commentaires sur un article
-- **/api/comments/{id}/**: Détails, mise à jour et suppression d'un commentaire spécifique
-
-## Utilisation
-
-### Authentification
-
-Pour accéder aux endpoints protégés, vous devez inclure le token JWT dans l'en-tête de la requête. Après avoir obtenu le token via l'endpoint de login, ajoutez l'en-tête suivant à vos requêtes :
-
-```
-Authorization: Bearer <votre_token_jwt>
-```
-
-### Exemples de requêtes
-
-- **Inscription**
-
-```http
-POST /api/auth/register/
-Content-Type: application/json
-
-{
-    "username": "nouvelutilisateur",
-    "password": "votremotdepasse"
-}
-```
-
-- **Authentification**
-
-```http
-POST /api/auth/login/
-Content-Type: application/json
-
-{
-    "username": "nouvelutilisateur",
-    "password": "votremotdepasse"
-}
-```
-
-- **Création d'un article**
+### Example
 
 ```http
 POST /api/posts/
-Authorization: Bearer <votre_token_jwt>
 Content-Type: application/json
 
 {
-    "title": "Mon premier article",
-    "content": "Ceci est le contenu de mon premier article."
+  "title": "My first post",
+  "content": "Hello, world!"
 }
 ```
 
-- **Liste des articles**
-
-```http
-GET /api/posts/
-```
-
 ## Tests
-
-Pour exécuter les tests unitaires, utilisez la commande suivante :
 
 ```bash
 python manage.py test
 ```
 
-## Contribution
+## License
 
-Les contributions sont les bienvenues ! Veuillez soumettre une pull request pour toute amélioration ou fonctionnalité supplémentaire que vous souhaitez ajouter.
-
-## Licence
-
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus d'informations.
-
-## Auteurs
-
-- [Votre Nom](https://github.com/DestinBir)
-
----
-
-N'oubliez pas de remplacer les informations spécifiques par celles correspondant à votre projet. Ce modèle de README fournit une vue d'ensemble claire et concise de votre projet de blog API avec Django et Django REST Framework.
+[MIT](LICENSE) © Destin Biringanine
